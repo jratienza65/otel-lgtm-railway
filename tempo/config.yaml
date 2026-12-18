@@ -82,9 +82,11 @@ compactor:
     # recent hours.
     max_compaction_objects: 6000000
     compaction_cycle: 30s
-    compacted_block_retention: 168h
+    # Keep compacted copies only long enough for blocklist pollers to catch up.
+    # Do NOT match block_retention — that duplicates disk for every compaction cycle.
+    compacted_block_retention: 1h
     retention_concurrency: 10
-    block_retention: 2160h # 90d of traces
+    block_retention: 168h # 7d of traces
     v2_in_buffer_bytes: 5242880 # 5MB
     v2_out_buffer_bytes: 20971520 # 20MB
     v2_prefetch_traces_count: 1000
